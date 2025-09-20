@@ -12,20 +12,12 @@ import androidx.car.app.validation.HostValidator
 
 class MyCarAppService : CarAppService() {
     override fun createHostValidator(): HostValidator {
-        return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
+        return HostValidator.Builder(applicationContext)
+            .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample) // For development only
+            .build()
     }
 
     override fun onCreateSession(): Session {
-        return object : Session() {
-            override fun onCreateScreen(p0: Intent?): Screen {
-                return object : Screen(carContext) {
-                    override fun onGetTemplate(): Template {
-                        return MessageTemplate.Builder("Hello World!")
-                            .setTitle("CarBro")
-                            .build()
-                    }
-                }
-            }
-        }
+        return MyCarSession();
     }
 }

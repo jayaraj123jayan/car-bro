@@ -63,6 +63,6 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
-    implementation ("androidx.car.app:app:1.7.0-rc01") // Core Car App library
-    implementation ("androidx.car.app:app-projected:1.7.0-rc01")
+    implementation ("androidx.car.app:app:1.1.0-beta01") // Core Car App library
+    implementation ("androidx.car.app:app-projected:1.1.0-beta01")
 }
